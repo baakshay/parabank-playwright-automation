@@ -33,11 +33,15 @@ export class AccountsPage {
 
   async openCheckingAccount(fromAccId: string): Promise<string> {
     await this.page.goto('/parabank/openaccount.htm');
-    await this.page.locator('#type').selectOption({ label: 'CHECKING' });
+
+    const typeSelect = this.page.locator('#type');
+    await expect(typeSelect).toBeVisible();
+    await typeSelect.selectOption({ label: 'CHECKING' });
 
     const fromSelect = this.page.locator('#fromAccountId');
     await waitForDropdown(fromSelect, 1);
     await fromSelect.selectOption(fromAccId);
+    await expect(fromSelect).toHaveValue(fromAccId);
 
     await this.page.locator('input[value="Open New Account"]').click();
     const newIdLink = this.page.locator('#newAccountId');
