@@ -5,7 +5,7 @@ Hybrid UI & API test automation framework for ParaBank built with Playwright, Ty
 ## Setup
 
 ```bash
-git clone [https://github.com/baakshay/parabank-playwright-automation.git](https://github.com/baakshay/parabank-playwright-automation.git)
+git clone https://github.com/baakshay/parabank-playwright-automation.git
 cd parabank-playwright-automation
 npm install
 npx playwright install chromium
